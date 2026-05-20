@@ -1,0 +1,18 @@
+[Unit]
+Description=Telegram Ad Aggregator — daily ad dispatch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/telegram-ad-aggregator
+ExecStart=/opt/telegram-ad-aggregator/venv/bin/python -m src.main
+EnvironmentFile=/opt/telegram-ad-aggregator/.env
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/telegram-ad-aggregator
+
+[Install]
+WantedBy=multi-user.target
